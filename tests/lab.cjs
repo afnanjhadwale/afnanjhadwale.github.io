@@ -10,7 +10,7 @@ const path=require('node:path'),assert=require('node:assert/strict');
  page.setDefaultTimeout(4000);
  await page.goto(require('node:url').pathToFileURL(path.resolve(__dirname,'../index.html')).href);
  const click=id=>page.locator('#'+id).click();
- const check=async text=>assert.ok((await page.locator('.screen').innerText()).includes(text),text);
+ const check=async text=>page.locator('.screen').filter({hasText:text}).waitFor({state:'visible'});
  const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(width));
  const set=async(id,v)=>page.locator('#'+id).evaluate((e,val)=>{e.value=val;e.dispatchEvent(new Event('input'))},v);
  await fit();
