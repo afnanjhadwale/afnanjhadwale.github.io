@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afnan Jhadwale — Embedded firmware & IoT</title>
+<meta name="description" content="Embedded firmware portfolio of Afnan Jhadwale. Explore ESP32 irrigation, embedded Linux and ARM drivers through six browser simulations, hardware photos and annotated code.">
+<meta property="og:title" content="Afnan Jhadwale · Embedded firmware">
+<meta property="og:image" content="https://afnanjhadwale.github.io/assets/preview.png">
+<meta name="theme-color" content="#f5f5ed">
+<link rel="icon" href="assets/aj.svg"><link rel="stylesheet" href="style.css"><script defer src="lab.js"></script>
+</head><body>
+<a class="skip" href="#work">Skip to projects</a>
+<header><div class="wrap top"><a class="brand" href="#intro" aria-label="Afnan Jhadwale, home"><img src="assets/aj.svg" alt="" width="41" height="41"> <span>Afnan Jhadwale</span></a>
+<nav aria-label="Main"><a href="#work">Projects</a><a href="#lab">Lab</a><a href="#notes">Notes</a><a href="#about">About</a></nav>
+<a class="external" href="https://github.com/afnanjhadwale">GitHub ↗</a></div></header>
+<main>
+<section class="wrap hero" id="intro"><div>
+<div class="eyebrow"><i></i> Open to firmware & IoT internships</div>
+<h1>Afnan<br>Jhadwale<span>.</span></h1>
+<p class="lead">I build embedded systems that keep working when the network drops. My work spans bare-metal C, ESP32 firmware and embedded Linux.</p>
+<div class="actions"><a class="primary" href="#lab">Try the virtual lab <b>↗</b></a><a href="#work">See projects ↓</a></div>
+</div>
+<div class="diagram"><div class="micro"><span>FIG. 01 &nbsp; / &nbsp; ESP32</span><span>BOARD GUIDE</span></div>
+<div class="pcb"><img src="assets/esp32.svg" alt="Illustrated ESP32 development board with two header rows, USB port and shielded radio module"><button data-pin="0" aria-label="USB bridge" aria-pressed="false">1</button><button data-pin="1" aria-label="ESP32 module" aria-pressed="true">2</button><button data-pin="2" aria-label="Antenna" aria-pressed="false">3</button></div>
+<p id="pin" aria-live="polite">02 &nbsp; Processor & radio · Runs the irrigation loop locally.</p></div></section>
+<div class="band"><div class="wrap facts">
+<div><strong>12</strong>LPC1768 topics</div><div><strong>5</strong>Irrigation crop profiles</div><div><strong>4</strong>Relay channels</div><div><strong>3</strong>AgroSmart hackathons</div></div></div>
+<section id="work" class="wrap space"><div class="kicker">01 &nbsp; / &nbsp; Selected projects</div><h2>Hardware in practice</h2>
+<div class="feature"><a href="https://github.com/afnanjhadwale/Major_project" class="photo"><img loading="lazy" src="assets/prototype.png" alt="AI-enhanced overhead view of our irrigation prototype"><small>Team prototype · AI-enhanced photo</small></a><div>
+<div class="micro">ESP32 &nbsp; / &nbsp; Edge Impulse &nbsp; / &nbsp; Flask</div>
+<h3>Smart irrigation</h3><p>Our final-year team built a controller that checks soil conditions, rain and tank level before watering. The ESP32 makes the decision. A local server keeps the history and classifies leaf photos.</p>
+<p>The quantized irrigation model matched <strong>97 of 100</strong> labels in the team’s test set. It missed three cases that needed water.</p>
+<div class="links"><a href="https://github.com/afnanjhadwale/Major_project">Source ↗</a><a href="https://github.com/afnanjhadwale/Major_project#walkthroughs">Walkthroughs ↗</a><a href="https://afnanjhadwale.github.io/Major_project/">Test results ↗</a></div></div></div>
+<div class="cards">
+<article><a href="https://github.com/afnanjhadwale/Embedded-Linux-Smart-Home"><img loading="lazy" src="assets/hardware.jpeg" alt="Rugged Board and sensors on the bench"></a><div class="micro">C &nbsp; / &nbsp; MQTT &nbsp; / &nbsp; MRAA</div><h3>Embedded Linux</h3><p>A Cortex-A5 board samples a gas sensor and an AHT25, then publishes telemetry to ThingsBoard. A local LED follows the sensor threshold.</p><a href="https://github.com/afnanjhadwale/Embedded-Linux-Smart-Home">Inspect the board ↗</a></article>
+<article><a href="https://github.com/afnanjhadwale/ESP32_Voice_-_Gesture_HomeAutomation"><img loading="lazy" src="assets/gestures.svg" alt="Illustration of the appliance selection display"></a><div class="micro">Bluetooth &nbsp; / &nbsp; MPU6050</div><h3>Voice & gesture</h3><p>Four relay channels respond to motion and Bluetooth text. A timer turns an appliance off even if the phone disconnects.</p><a href="https://github.com/afnanjhadwale/ESP32_Voice_-_Gesture_HomeAutomation">Explore the controller ↗</a></article>
+<article><a href="https://github.com/afnanjhadwale/ARM_CORTEX"><img loading="lazy" src="assets/cortex.svg" alt="Illustrated SPI display showing 1768"></a><div class="micro">Cortex-M3 &nbsp; / &nbsp; Keil</div><h3>Bare-metal C</h3><p>Follow one byte through the UART and LCD, read an EEPROM over I²C or change a PWM waveform using match registers.</p><a href="https://github.com/afnanjhadwale/ARM_CORTEX">Read the examples ↗</a></article>
+</div></section>
+<section id="lab" class="dark space"><div class="wrap"><div class="kicker">02 &nbsp; / &nbsp; Interactive</div><h2>Virtual electronics lab</h2>
+<p>Six browser experiments. All inputs stay on this page. No hardware, cloud connection or installation required.</p>
+<div class="labnav" aria-label="Experiment selector"></div><div id="bench"></div>
+<noscript>Enable JavaScript for the lab. All projects and engineering notes remain available below.</noscript>
+</div></section>
+<section id="notes" class="wrap space"><div class="kicker">03 &nbsp; / &nbsp; Engineering notes</div><h2>Inside the firmware</h2>
+<div id="articles">
+<details id="note-1"><summary><span>01</span>Why one dry reading is not enough</summary><div><p>A score of 0.72 sounds convincing until the next sample comes in at 0.51. Starting a pump on that first reading would waste a cycle. Our controller keeps separate counts for high and low scores. A score in the middle clears both counts.</p><p>With other checks clear, three scores at or above 0.60 start watering. Two at or below 0.40 stop it. The gap between thresholds reduces chatter. Rain can interrupt the cycle earlier. Try three dry samples in the lab, then increase the rain input to 30%.</p><div class="links"><a href="https://github.com/afnanjhadwale/Major_project/blob/main/pump_controller/pump_controller.ino#L287-L328">Read the source ↗</a><a href="#lab-pump">Try the lab ↑</a></div></div></details>
+<details id="note-2"><summary><span>02</span>What stays online when Wi-Fi drops?</summary><div><p>A network request has unpredictable timing. In our irrigation system a separate ESP32 task handles the Wi-Fi link. The local control loop reads sensors, runs the model and enforces the pump timer.</p><p>Cutting the link removes remote commands and fresh dashboard readings. It leaves local automatic watering available. The dashboard simulator can demonstrate stale telemetry, but confirming operation during a real outage requires a board test.</p><div class="links"><a href="https://github.com/afnanjhadwale/Major_project/blob/main/pump_controller/net_link.h">Read the source ↗</a><a href="#lab-pump">Try the lab ↑</a></div></div></details>
+<details id="note-3"><summary><span>03</span>From one byte to eight LEDs</summary><div><p>The outer LEDs in the LPC1768 example start with the pattern 0x81. That is binary 10000001. Because the first LED sits on P1.19, shifting the pattern by 19 produces 0x04080000. The two high bits select P1.19 and P1.26.</p><p>The program configures direction once, then alternates set and clear writes. Change one bit in the lab and check that the output mask moves without touching the other 24 pins.</p><div class="links"><a href="https://github.com/afnanjhadwale/ARM_CORTEX/blob/main/1.%20LED%20and%20Buzzeer/LED/LED_12.C">Read the source ↗</a><a href="#lab-gpio">Try the lab ↑</a></div></div></details>
+<details id="note-4"><summary><span>04</span>Who controls the LED after an MQTT command?</summary><div><p>On the Rugged Board, the RPC callback reads a boolean from a ThingsBoard message and writes GPIO 12. A different part of the program also writes that pin after sampling the gas sensor.</p><p>A remote ON can therefore disappear on the next sample when the raw reading is 70 or lower. This is a temporary override. A persistent override would need an explicit mode and a policy for returning control to the sensor.</p><div class="links"><a href="https://github.com/afnanjhadwale/Embedded-Linux-Smart-Home/blob/main/codes/Project.c#L179-L258">Read the source ↗</a><a href="#lab-mqtt">Try the lab ↑</a></div></div></details>
+<details id="note-5"><summary><span>05</span>How a gesture selects a relay</summary><div><p>The sketch divides raw accelerometer readings by 16,384 and tests the X axis before Y. A horizontal movement selects a channel, while a vertical movement changes its state. A 500 ms delay between accepted gestures limits repeats.</p><p>The threshold is 1.2 g, so a slow static tilt may never cross it. The browser buttons represent accepted gestures, skipping the accelerometer. On the board, inspect the raw readings before adjusting sensitivity.</p><div class="links"><a href="https://github.com/afnanjhadwale/ESP32_Voice_-_Gesture_HomeAutomation/blob/main/home_automation.ino#L440-L493">Read the source ↗</a><a href="#lab-voice">Try the lab ↑</a></div></div></details>
+<details id="note-6"><summary><span>06</span>Three AgroSmart prototypes, three different constraints</summary><div><p>Smart India Hackathon focused on the interface. A browser prototype switches languages while displaying simulated readings. At DSATM, an ESP32 served a dashboard itself and stored the farmer’s settings in flash.</p><p>At KLE, the field node posts readings to a home ESP32 over local Wi-Fi and sleeps for ten minutes. This reduces time spent awake at the cost of less frequent data. The receiver checks for stale reports after 30 minutes.</p><div class="links"><a href="https://github.com/afnanjhadwale/SIH2025_AgroSmart">SIH</a><a href="https://github.com/afnanjhadwale/Hackathon_DSATM">DSATM</a><a href="https://github.com/afnanjhadwale/Hackathon_KLE_CKD/blob/main/Field_node.c#L255-L320">Read the source ↗</a><a href="#lab-pump">Try the lab ↑</a></div></div></details>
+</div></section>
+<section id="about" class="band space"><div class="wrap bio"><div><div class="kicker">04 &nbsp; / &nbsp; About</div><h2>Behind the board</h2>
+<p>I'm Afnan, an Electronics and Communication Engineering student at Sir M. Visvesvaraya Institute of Technology in Bengaluru, graduating in 2027.</p>
+<p>I’m looking for an embedded firmware or IoT internship. I enjoy investigating problems that cross the boundary between hardware and software.</p>
+<div class="links"><a href="mailto:afnanjhadwale@gmail.com">Email me ↗</a><a href="https://www.linkedin.com/in/afnanjhadwale-b05a05349/">LinkedIn ↗</a><a href="https://github.com/afnanjhadwale">GitHub ↗</a></div></div>
+<div><h3>Training & coursework</h3><ul><li>Embedded C Programming</li><li>Electronics and PCB Fabrication Workshop</li><li>Embedded System Design and IoT Masterclass</li><li>Microsoft AI Fundamentals</li><li>AWS Solutions Architecture Job Simulation via Forage</li></ul>
+<a href="https://github.com/afnanjhadwale/Embedded-Engineer-Journey">Learning journal ↗</a></div></div></section></main>
+<footer class="wrap top"><a class="brand" href="#intro"><img src="assets/aj.svg" alt="" width="36" height="36"> Afnan Jhadwale</a><a href="#intro">Back to top ↑</a></footer>
+</body></html>
+
