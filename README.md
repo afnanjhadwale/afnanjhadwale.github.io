@@ -2,7 +2,7 @@
 
 [![Portfolio and electronics lab](assets/preview.png)](https://afnanjhadwale.github.io/)
 
-[Launch the lab](https://afnanjhadwale.github.io/#lab) · [Read the six engineering notes](https://afnanjhadwale.github.io/#notes) · [GitHub profile](https://github.com/afnanjhadwale)
+[Launch the lab](https://afnanjhadwale.github.io/#lab) · [Read the six engineering notes](https://afnanjhadwale.github.io/#notes) · [Experience and hackathons](https://afnanjhadwale.github.io/#experience) · [GitHub profile](https://github.com/afnanjhadwale)
 
 Start with **Irrigation**. Advance three dry samples, change the rain input to 30% and step once more. Watch the relay and the rest timer. The browser uses a simplified soil score and tank cutoff so the decision rules are easy to inspect.
 
