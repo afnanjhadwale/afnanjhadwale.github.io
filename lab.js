@@ -17,7 +17,7 @@ document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{
   $('#pin').textContent=pins[+b.dataset.pin];
 });
 const modules=[
-  ['pump','Irrigation','Would the pump start?','Step through two-second samples. Soil moisture drives a simplified score, not the trained model. Start with dry soil and advance three times.'],
+  ['pump','Irrigation','Would the pump start?','Simulate automatic mode in two-second steps. This demo uses a simplified soil moisture score. Start with dry soil and advance three times.'],
   ['voice','Appliances','Four relay channels','Select a channel with left or right, then switch it on or off. You can also send a sample Bluetooth text command.'],
   ['gpio','GPIO','Bit by bit','Toggle bits 7 through 0 of the LED byte. The LPC1768 example shifts that byte left by 19 positions to drive pins P1.19–P1.26.'],
   ['pwm','PWM','Set the pulse width','Explore a double-edge PWM cycle with 10,000 timer counts. The waveform shows three periods, each starting with a rising edge at the selected offset.'],
