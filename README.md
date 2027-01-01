@@ -1,5 +1,7 @@
 # Afnan Jhadwale · Embedded firmware
 
+[View my résumé (PDF)](Afnan_Jhadwale_Embedded_Developer.pdf)
+
 [![Portfolio and electronics lab](assets/preview.png)](https://afnanjhadwale.github.io/)
 
 [Launch the lab](https://afnanjhadwale.github.io/#lab) · [Read the six engineering notes](https://afnanjhadwale.github.io/#notes) · [Experience and hackathons](https://afnanjhadwale.github.io/#experience) · [GitHub profile](https://github.com/afnanjhadwale)
